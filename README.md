@@ -1,27 +1,50 @@
 # BarberPro
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.8.
+Aplicação web desenvolvida em **Angular** com **Server-Side Rendering (SSR)** e **Tailwind CSS** para gestão de agendamentos, serviços de corte e conta de clientes em barbearias.
 
-## Development server
+- **Demo online:** [barber-pro-seven.vercel.app](https://barber-pro-seven.vercel.app)
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+![BarberPro Preview](src/assets/mockup-BarberPRO.png)
 
-## Code scaffolding
+## Funcionalidades
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- **Autenticação com JWT e Route Guards:** fluxo de login protegido por `authGuard` e `loginGuard`, com interceptor para envio de token e loader global (`token.interceptor.ts` e `loader.interceptor.ts`).
+- **Agenda e Dashboard (`/`):** visualização de agendamentos marcados.
+- **Novo Agendamento (`/newSchedule` e `/appointment`):** criação e acompanhamento de horários.
+- **Tipos de Corte (`/typeHairCut`):** cadastro e gerenciamento de serviços.
+- **Minha Conta (`/myAccount`):** visualização e atualização de dados do usuário.
+- **Feedback visual:** notificações via `ngx-toastr` e componentes reutilizáveis (`input`, `select`, `sidebar`, `window`).
 
-## Build
+## Tecnologias Utilizadas
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+- **Framework:** Angular 21 + Angular SSR
+- **Linguagem:** TypeScript 5.9
+- **Estilização:** Tailwind CSS 3 + SCSS + `@ng-icons/feather-icons`
+- **Comunicação & Estado:** RxJS + HTTP Interceptors + `jwt-decode`
+- **Qualidade & Testes:** Karma / Jasmine (`.spec.ts`), ESLint e Prettier
 
-## Running unit tests
+## Instalação e Execução
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+```bash
+git clone https://github.com/mrhugohenrique/barberPro.git
+cd barberPro
+npm install
+npm start
+```
 
-## Running end-to-end tests
+### Scripts disponíveis
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+- `npm start` — Inicia o servidor local de desenvolvimento (`ng serve`)
+- `npm run build` — Gera o build de produção com suporte a SSR
+- `npm test` — Executa os testes unitários com Karma/Jasmine
+- `npm run lint` — Executa verificação de tipos TypeScript e ESLint
 
-## Further help
+## Licença
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+Este projeto está licenciado sob a licença MIT — veja o arquivo [LICENSE](LICENSE) para detalhes.
+
+## Autor
+
+**Hugo Henrique**
+- GitHub: [@mrhugohenrique](https://github.com/mrhugohenrique)
+- LinkedIn: [linkedin.com/in/mrhugohenrique](https://www.linkedin.com/in/mrhugohenrique/)
