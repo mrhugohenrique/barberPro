@@ -1,38 +1,39 @@
-<div [ngClass]="{ '-ml-64': !isOpen() }" class="sidebar bg-gray-800 text-white h-full">
-	<div class="justify-between items-center grid p-3">
-		<h1 class="text-2xl font-extrabold text-white" [ngClass]="{ 'text-center': !isOpen() }">
+<aside [ngClass]="{ '-ml-64': !isOpen() }" class="sidebar">
+	<div class="flex items-center justify-between px-4 h-14 border-b border-white/[0.08]">
+		<span class="text-base font-medium text-barber-text tracking-tight">
 			@if (isOpen()) {
-				Barber <span class="text-secondary">PRO</span>
+				Barber<span class="text-secondary">PRO</span>
 			} @else {
 				<span class="text-secondary">B</span>
 			}
-			<div class="mt-2 text-center">
-				<button
-					(click)="toggleSidebar()"
-					class="py-1 px-1 duration-300 focus:!shadow-none focus:ring-2 gap-2 hover:bg-slate-700 items-center outline-none rounded transition-colors"
-				>
-					<ng-icon
-						[name]="!isOpen() ? 'featherChevronRight' : 'featherChevronLeft'"
-						class="transition-transform duration-300"
-						size="24"
-					></ng-icon>
-				</button>
-			</div>
-		</h1>
+		</span>
+
+		<button
+			type="button"
+			(click)="toggleSidebar()"
+			class="w-8 h-8 inline-flex items-center justify-center rounded-md text-barber-secondary hover:text-barber-text hover:bg-barber-raised transition-colors duration-150"
+			[attr.aria-label]="isOpen() ? 'Recolher menu' : 'Expandir menu'"
+		>
+			<ng-icon
+				[name]="!isOpen() ? 'featherChevronRight' : 'featherChevronLeft'"
+				size="16"
+			></ng-icon>
+		</button>
 	</div>
 
-	<nav class="mt-4">
-		<ul>
+	<nav class="p-2 flex-1">
+		<ul class="space-y-1">
 			<li>
 				<a
 					routerLink="/"
 					routerLinkActive="active"
 					[routerLinkActiveOptions]="{ exact: true }"
-					class="flex items-center py-2 px-6 font-bold hover:bg-slate-700 transition-all"
 				>
-					<ng-icon name="featherHome" size="20"></ng-icon>
+					<span class="w-5 h-5 inline-flex items-center justify-center shrink-0">
+						<ng-icon name="featherHome" size="16"></ng-icon>
+					</span>
 					@if (isOpen()) {
-						<span class="ml-2">Dashboard</span>
+						<span class="truncate">Dashboard</span>
 					}
 				</a>
 			</li>
@@ -42,15 +43,16 @@
 					<a
 						[routerLink]="route.path"
 						routerLinkActive="active"
-						class="flex items-center py-2 px-6 font-bold hover:bg-slate-700 transition-all"
 					>
-						<ng-icon [name]="route.icon" size="20"></ng-icon>
+						<span class="w-5 h-5 inline-flex items-center justify-center shrink-0">
+							<ng-icon [name]="route.icon" size="16"></ng-icon>
+						</span>
 						@if (isOpen()) {
-							<span class="ml-2">{{ route.title }}</span>
+							<span class="truncate">{{ route.title }}</span>
 						}
 					</a>
 				</li>
 			}
 		</ul>
 	</nav>
-</div>
+</aside>

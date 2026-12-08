@@ -4,61 +4,31 @@ module.exports = {
 	theme: {
 		extend: {
 			colors: {
-				primary: {
-					50: '#eff6ff',
-					100: '#dbeafe',
-					200: '#bfdbfe',
-					300: '#93c5fd',
-					400: '#60a5fa',
-					500: '#3b82f6',
-					600: '#2563eb',
-					700: '#1d4ed8',
-					800: '#1e40af',
-					900: '#1e3a8a',
-					950: '#172554'
+				barber: {
+					deep: '#12110f',
+					bg: '#161513',
+					card: '#1c1a18',
+					raised: '#262421',
+					text: '#efe9de',
+					secondary: '#aaa398',
+					muted: '#8a847a'
 				},
-				btnColor: '#2D3748',
-				secondary: '#FBB231',
-
-				/*  bg: '#12131B',
-        details: '#2D3748',
-        green: '#31FB6A',
-        red: '#FF3E3E',
-        gray: '#585858',
-        bgModal: 'rgba(0, 0, 0, 0.5)', */
-				customColor: 'rgb(36, 54, 83)',
-
-				headerColor: '#0C0C0E',
-				textColor: '#FFFBFF',
-				effectsColor: '#F24C00',
-				hoverOrange: '#FF6A25',
-				cardsColor: 'rgba(255, 255, 255, 0.2)'
+				secondary: '#f59e0b',
+				hoverOrange: '#d97706',
+				textColor: '#efe9de',
+				effectsColor: '#f59e0b'
 			},
 			backgroundImage: {
 				backgroundImage: "url('../src/assets/bg-image.jpg')"
 			},
-			height: {
-				heightFull: 'calc(100vh - 4.7em)'
+			fontFamily: {
+				sans: ['DM Sans', 'system-ui', 'sans-serif'],
+				body: ['DM Sans', 'system-ui', 'sans-serif'],
+				mono: ['IBM Plex Mono', 'ui-monospace', 'monospace']
+			},
+			transitionTimingFunction: {
+				barber: 'cubic-bezier(0.22, 1, 0.36, 1)'
 			}
-		},
-		fontFamily: {
-			body: [
-				'Roboto',
-				'ui-sans-serif',
-				'system-ui',
-				'-apple-system',
-				'system-ui',
-				'Segoe UI',
-				'Roboto',
-				'Helvetica Neue',
-				'Arial',
-				'Noto Sans',
-				'sans-serif',
-				'Apple Color Emoji',
-				'Segoe UI Emoji',
-				'Segoe UI Symbol',
-				'Noto Color Emoji'
-			]
 		}
 	},
 	plugins: []

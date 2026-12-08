@@ -1,32 +1,26 @@
 <app-window title="Novo serviço">
-	<div class="flex-auto px-4 lg:px-10 py-10 pt-0 mt-3">
-		<div class="flex flex-wrap -mx-3 mb-6">
-			<div class="w-full px-3">
-				<app-input
-					[id]="'grid-first-name'"
-					[label]="'Digite o nome do cliente'"
-					placeholder="Digite o nome do cliente"
-					[control]="_formGroup.controls.name"
-				></app-input>
-			</div>
-		</div>
-		<div class="flex flex-wrap -mx-3 mb-6">
-			<div class="w-full px-3">
-				<app-select
-					[id]="'haircut'"
-					[label]="'Tipo de serviço'"
-					[options]="haircuts()"
-					[control]="_formGroup.controls.haircut"
-				></app-select>
-			</div>
-		</div>
-		<div class="flex flex-wrap gap-1 mb-0">
+	<div class="max-w-xl space-y-5">
+		<app-input
+			[id]="'grid-first-name'"
+			[label]="'Nome do cliente'"
+			placeholder="Nome completo"
+			[control]="_formGroup.controls.name"
+		></app-input>
+
+		<app-select
+			[id]="'haircut'"
+			[label]="'Tipo de serviço'"
+			[options]="haircuts()"
+			[control]="_formGroup.controls.haircut"
+		></app-select>
+
+		<div class="pt-2">
 			<button
-				class="w-full px-3 mb-6 md:mb-0 rounded h-11 bg-secondary hover:bg-hoverOrange font-bold text-slate-900 transition duration-150"
+				class="h-10 px-5 rounded-lg bg-secondary hover:bg-hoverOrange font-medium text-sm text-barber-deep transition-colors duration-150"
 				type="button"
 				(click)="handleRegisterService()"
 			>
-				Registrar
+				Registrar atendimento
 			</button>
 		</div>
 	</div>

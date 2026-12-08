@@ -1,45 +1,38 @@
-<app-window title="Quadro de Agendamentos">
-	<div class="bg-slate-900 bg-opacity-40 p-4 rounded-xl border border-slate-700 shadow-2xl overflow-hidden">
-		<!-- Calendário/Grid -->
+<app-window title="Quadro de agendamentos">
+	<div class="bg-barber-deep p-4 rounded-lg border border-white/[0.08] overflow-hidden">
 		<div class="flex overflow-x-auto">
-			<!-- Coluna de Horários (Esquerda) -->
 			<div class="w-16 flex-shrink-0 pt-10">
 				@for (hour of hours; track hour) {
-					<div class="h-[50px] flex items-start justify-end pr-3 text-[11px] font-mono text-gray-400">
+					<div class="h-[50px] flex items-start justify-end pr-3 text-[11px] font-mono tabular text-barber-muted">
 						{{ formatHourLabel(hour) }}
 					</div>
 				}
 			</div>
 
-			<!-- Colunas da Equipe -->
-			<div class="flex-1 min-w-[700px] grid grid-cols-4 gap-4">
+			<div class="flex-1 min-w-[700px] grid grid-cols-4 gap-3">
 				@for (staff of staffMembers; track staff) {
 					<div class="flex flex-col">
-						<!-- Cabeçalho com o profissional -->
-						<div class="text-center font-extrabold text-gray-200 bg-gray-800 border border-gray-700 py-2.5 rounded-t-lg text-xs uppercase tracking-wider shadow-sm">
+						<div class="text-center font-medium text-barber-text bg-barber-raised border border-white/[0.08] py-2 rounded-t-lg text-xs">
 							{{ staff }}
 						</div>
 
-						<!-- Grid da agenda do profissional -->
-						<div class="relative bg-slate-800 bg-opacity-25 border-l border-r border-b border-gray-700 rounded-b-lg h-[1050px] overflow-hidden">
-							<!-- Linhas horizontais de fundo -->
+						<div class="relative bg-barber-card/60 border-l border-r border-b border-white/[0.08] rounded-b-lg h-[1050px] overflow-hidden">
 							@for (hour of hours; track hour) {
-								<div class="h-[50px] border-b border-gray-700 border-opacity-25 last:border-b-0"></div>
+								<div class="h-[50px] border-b border-white/[0.05] last:border-b-0"></div>
 							}
 
-							<!-- Blocos dos compromissos (Absolute Positioned) -->
 							@for (app of getStaffAppointments(staff); track app.clientName) {
 								<div
-									class="absolute left-1.5 right-1.5 rounded-md p-2 flex flex-col justify-between text-[11px] font-bold shadow-md transition-all duration-200 hover:scale-[1.02] hover:shadow-xl cursor-pointer"
+									class="absolute left-1.5 right-1.5 rounded-md p-2 flex flex-col justify-between text-xs transition-opacity duration-150 hover:opacity-95 cursor-pointer"
 									[ngClass]="app.color"
 									[style.top]="calculatePosition(app.startTime)"
 									[style.height]="calculateHeight(app.startTime, app.endTime)"
 								>
 									<div class="overflow-hidden">
-										<div class="font-extrabold truncate">{{ app.clientName }}</div>
-										<div class="text-[10px] opacity-90 truncate font-semibold mt-0.5">{{ app.serviceType }}</div>
+										<div class="font-medium truncate">{{ app.clientName }}</div>
+										<div class="text-[11px] opacity-85 truncate mt-0.5">{{ app.serviceType }}</div>
 									</div>
-									<div class="text-[9px] opacity-80 text-right mt-1 font-mono">
+									<div class="text-[11px] opacity-80 text-right mt-1 font-mono tabular">
 										{{ app.startTime }} - {{ app.endTime }}
 									</div>
 								</div>

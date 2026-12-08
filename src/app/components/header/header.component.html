@@ -1,36 +1,11 @@
-<header class="w-full h-[4.7em] px-[1.2em] py-4 bg-gray-800 flex items-center justify-between">
-	<div class="text-xl">
-		<img src="../../../assets/logo.png" alt="Logo BarberPRO" />
-	</div>
-	<ul class="hidden md:flex space-x-10 rounded-xl py-1 px-2">
-		<li>
-			<a
-				class="text-textColor font-bold border-b-2 hover:text-effectsColor transition-all"
-				routerLink="/about"
-			>
-				{{ 'header.about' }}</a
-			>
-		</li>
-		<li>
-			<a
-				routerLink="/specialties"
-				class="text-textColor font-bold border-b-2 hover:text-effectsColor transition-all"
-				>{{ 'header.specialties' }}</a
-			>
-		</li>
-		<li>
-			<a
-				class="text-textColor font-bold border-b-2 hover:text-effectsColor transition-all"
-				routerLink="/projects"
-			>
-				{{ 'header.projects' }}</a
-			>
-		</li>
-		<li>
-			<a class="text-primary font-bold rounded-xl py-1 px-2" routerLink="/contact">{{
-				'header.contact'
-			}}</a>
-		</li>
-	</ul>
-	<button class="block md:hidden"></button>
+<header class="w-full h-14 px-6 bg-barber-deep border-b border-white/[0.08] flex items-center justify-between">
+	<a routerLink="/" class="inline-flex items-center">
+		<img src="../../../assets/logo.png" alt="BarberPRO" class="h-8 w-auto" />
+	</a>
+	<nav class="hidden md:flex items-center gap-6">
+		<a class="text-sm font-medium text-barber-secondary hover:text-barber-text transition-colors duration-150" routerLink="/about">Sobre</a>
+		<a class="text-sm font-medium text-barber-secondary hover:text-barber-text transition-colors duration-150" routerLink="/specialties">Especialidades</a>
+		<a class="text-sm font-medium text-barber-secondary hover:text-barber-text transition-colors duration-150" routerLink="/projects">Serviços</a>
+		<a class="h-9 px-4 inline-flex items-center rounded-lg bg-secondary hover:bg-hoverOrange text-barber-deep text-sm font-medium transition-colors duration-150" routerLink="/contact">Contato</a>
+	</nav>
 </header>

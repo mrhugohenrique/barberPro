@@ -1,79 +1,96 @@
-<div class="w-full min-h-screen flex flex-col justify-center items-center px-4">
-	<img src="../../../assets/logo.png" alt="Logo BarberPRO" class="mb-10" />
+<div class="w-full min-h-screen flex flex-col justify-center items-center px-4 py-12">
+	<div class="w-full max-w-md bg-barber-card border border-white/[0.08] rounded-xl p-8">
+		<div class="flex flex-col items-center mb-8">
+			<img src="../../../assets/logo.png" alt="BarberPRO" class="h-12 w-auto mb-3" />
+			<h1 class="text-lg font-medium text-barber-text">
+				{{ isRegister() ? 'Criar conta' : 'Acessar agenda' }}
+			</h1>
+			<p class="text-xs text-barber-secondary mt-1">
+				{{ isRegister() ? 'Cadastre seu acesso à barbearia' : 'Entre com suas credenciais de atendimento' }}
+			</p>
+		</div>
 
-	@if (!isRegister()) {
-		<form
-			(ngSubmit)="onSubmit()"
-			class="w-full flex flex-col gap-3 max-w-[31.25em]"
-		>
-			<input
-				class="w-full rounded h-11 px-4 text-black bg-primary-100 placeholder-gray-500 border border-gray-300 focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition"
-				id="email-address"
-				name="email"
-				type="email"
-				autocomplete="email"
-				placeholder="Digite seu email..."
-				[formControl]="_formGroup.controls.email"
-			/>
-			<input
-				class="w-full rounded h-11 px-4 text-black bg-primary-100 placeholder-gray-500 border border-gray-300 focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition"
-				[formControl]="_formGroup.controls.password"
-				id="login-password"
-				name="password"
-				type="password"
-				autocomplete="current-password"
-				placeholder="************"
-			/>
-			<button type="submit" class="w-full rounded h-11 bg-secondary hover:bg-hoverOrange font-bold text-slate-900 transition duration-150">
-				Acessar
-			</button>
-			<div class="text-sm text-center">
+		@if (!isRegister()) {
+			<form (ngSubmit)="onSubmit()" class="flex flex-col gap-4">
+				<div class="flex flex-col gap-1.5">
+					<label class="text-xs font-medium text-barber-secondary" for="email-address">E-mail</label>
+					<input
+						class="h-10 px-3 rounded-lg bg-barber-raised border border-white/[0.1] text-sm text-barber-text placeholder:text-barber-muted outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-[border-color,box-shadow] duration-150"
+						id="email-address"
+						name="email"
+						type="email"
+						autocomplete="email"
+						placeholder="voce@barbearia.com"
+						[formControl]="_formGroup.controls.email"
+					/>
+				</div>
+
+				<div class="flex flex-col gap-1.5">
+					<label class="text-xs font-medium text-barber-secondary" for="login-password">Senha</label>
+					<input
+						class="h-10 px-3 rounded-lg bg-barber-raised border border-white/[0.1] text-sm text-barber-text placeholder:text-barber-muted outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-[border-color,box-shadow] duration-150"
+						[formControl]="_formGroup.controls.password"
+						id="login-password"
+						name="password"
+						type="password"
+						autocomplete="current-password"
+						placeholder="Sua senha"
+					/>
+				</div>
+
+				<button
+					type="submit"
+					class="w-full h-11 rounded-lg bg-secondary hover:bg-hoverOrange font-medium text-sm text-barber-deep transition-colors duration-150 mt-2"
+				>
+					Acessar
+				</button>
+
 				<button
 					type="button"
 					(click)="register()"
-					class="w-full rounded h-11 font-medium text-secondary hover:text-hoverOrange transition duration-150"
+					class="w-full h-10 rounded-lg text-sm font-medium text-barber-secondary hover:text-barber-text hover:bg-barber-raised transition-colors duration-150"
 				>
-					Registrar-se
+					Criar nova conta
 				</button>
-			</div>
-		</form>
-	} @else {
-		<!-- Formulário de Registro -->
-		<form (ngSubmit)="onSubmitRegister()" class="w-full flex flex-col gap-3 max-w-[31.25em] bg-gray-300 p-5 rounded-md shadow-md">
-			<app-input
-				id="name-user"
-				label="Nome"
-				placeholder="Digite seu nome"
-				[control]="_formGroup.controls.name"
-			></app-input>
-			<app-input
-				id="email-address-reg"
-				label="E-mail"
-				type="email"
-				placeholder="Digite seu email..."
-				[control]="_formGroup.controls.email"
-			></app-input>
-			<app-input
-				id="login-password-reg"
-				label="Senha"
-				type="password"
-				placeholder="Digite sua senha..."
-				[control]="_formGroup.controls.password"
-			></app-input>
+			</form>
+		} @else {
+			<form (ngSubmit)="onSubmitRegister()" class="flex flex-col gap-4">
+				<app-input
+					id="name-user"
+					label="Nome"
+					placeholder="Seu nome"
+					[control]="_formGroup.controls.name"
+				></app-input>
+				<app-input
+					id="email-address-reg"
+					label="E-mail"
+					type="email"
+					placeholder="voce@barbearia.com"
+					[control]="_formGroup.controls.email"
+				></app-input>
+				<app-input
+					id="login-password-reg"
+					label="Senha"
+					type="password"
+					placeholder="Sua senha"
+					[control]="_formGroup.controls.password"
+				></app-input>
 
-			<button type="submit" class="w-full rounded h-11 bg-secondary hover:bg-hoverOrange font-bold text-slate-900 transition duration-150 mt-2">
-				Cadastrar-se
-			</button>
+				<button
+					type="submit"
+					class="w-full h-11 rounded-lg bg-secondary hover:bg-hoverOrange font-medium text-sm text-barber-deep transition-colors duration-150 mt-2"
+				>
+					Cadastrar
+				</button>
 
-			<div class="text-sm text-center">
 				<button
 					type="button"
 					(click)="register()"
-					class="w-full rounded h-11 font-medium text-slate-800 hover:text-slate-900 transition duration-150"
+					class="w-full h-10 rounded-lg text-sm font-medium text-barber-secondary hover:text-barber-text hover:bg-barber-raised transition-colors duration-150"
 				>
-					Voltar para Login
+					Voltar para login
 				</button>
-			</div>
-		</form>
-	}
+			</form>
+		}
+	</div>
 </div>
